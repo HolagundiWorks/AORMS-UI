@@ -1,27 +1,16 @@
 # AORMS-UI
 
-> **AORMS-UI (2026-12-01).** This repository is **AORMS-UI**, the design system of the AORMS Suite, and the one home of its design
-> tokens for the web, desktop and mobile apps (owner decision). [`design-tokens/`](design-tokens/README.md) holds the token source and its
-> generated CSS (AORMS-Hub), XAML (AORMS-Works) and Compose (AORMS-Mobile). `O.Ui` below is the WinUI implementation; moving its
-> hand-kept `Themes/` onto the generated XAML is the next step. Suite plan: `HolagundiWorks/AORMS-Hub`, `docs/README.md`.
->
-> **Names (2026-12-01).** The owner renamed this repository from `MynaUI` to **`HolagundiWorks/AORMS-UI`**, the design system of the
-> **AORMS Suite**: AORMS-Hub (web; formerly the AORMS Office Hub, with the MynaHub desktop app frozen), AORMS-Works (Windows; MynaCAD and
-> MynaOps merged, repository `AORMS-Works`), AORMS-Mobile (Android; formerly MynaHub Mobile), AORMS-AI and AORMS-Form (formerly Myna3D).
-> Two names stay on purpose: the assembly `O.Ui`, and the clone folder `MynaUI`, because the apps reference `..\..\..\MynaUI\O.Ui\O.Ui.csproj`.
-> The Myna names below describe `O.Ui` as it is today (its themes and `SuiteBrand` still carry the Myna apps and their accents); they change when
-> `O.Ui` adopts the generated tokens. Suite plan: `HolagundiWorks/AORMS-Hub`, `docs/README.md`.
+The design system of the **AORMS Suite** (`HolagundiWorks/AORMS-UI`) and the one home of its design tokens for the web, desktop and mobile
+apps. Suite plan: `HolagundiWorks/AORMS-Hub`, `docs/README.md`.
 
-WinUI 3 class library **`O.Ui`** (folder `MynaUI/O.Ui/`). **HCW.ui / `Hcw.Ui` is retired** — use this repository only. The shared design of the **MynaHub suite**: colours, text styles, control defaults, marks, suite shell chrome, and a few layout controls. User-visible app names and file terms match **`docs/SUITE.md`** in any suite app repo (section 7). MynaHub (the office app) and MynaOps (quantities, estimates and billing) use it now; Myna uses the activity-rail shell; MynaCAD (drafting) is meant to follow. Targets .NET 8 under the MIT licence (the marks in `brand/` are separate, see `brand/LICENSE.md`). MIT code can be used inside MynaOps, which is AGPL-3.0, and inside MynaCAD, which is MIT or Apache-2.0.
+| Folder | What it is |
+|---|---|
+| [`design-tokens/`](design-tokens/README.md) | The token source (`tokens/aorms.tokens.json`, W3C format) and its generated CSS (AORMS-Hub), XAML (AORMS-Works) and Compose (AORMS-Mobile) |
+| `Aorms.Ui/` | WinUI 3 class library: themes, text styles, control defaults, navigation, widgets. AORMS-Works keeps its own copy of it in `app/Aorms.Ui` |
+| `brand/`, `tools/Brand` | The three-circle mark per app (`hub`, `works`, `form`), the suite mark and the AI orb, and their generator |
 
-| App | Accent file | Colour |
-|---|---|---|
-| MynaHub | `SuiteAccent.Orange` | Ember `#B83E16`, white text on it |
-| MynaCAD | `SuiteAccent.Mirage` | Midnight `#102C80`, white text on it |
-| Myna3D | `SuiteAccent.Sea` | Grove `#166040`, white text on it (planned app) |
-| MynaOps | `SuiteAccent.Sand` | Dusk `#5630A0`, white text on it |
-
-The palette, the mark, the AI agent's orb and the type are described in `docs/BRANDING.md` in the MynaHub repository.
+The suite colour rule (ADR-0008): ink and white are structure, **Radiant Orange `#FF4F18` is activity only**. `Aorms.Ui`'s `Themes/` still
+hold per-app accents; moving them onto the generated XAML is the next step.
 
 ## What is in it
 | File | What it does |
@@ -31,17 +20,17 @@ The palette, the mark, the AI agent's orb and the type are described in `docs/BR
 | `Themes/SuiteLight.<Accent>.xaml`, `SuiteDark.<Accent>.xaml`, `SuiteHighContrast.xaml` | Light/dark theme dictionaries per accent, plus high contrast. Generated from `Themes/templates` by `tools/make-variants.mjs` |
 | `Themes/SuiteStyles.xaml` | Text styles, control defaults, `SuiteCardGap`, `SuiteRailButtonStyle`, card and chip |
 | `Themes/SuiteNavigation.<Accent>.xaml`, `SuiteNavigation.cs` | The look of the left navigation pane |
-| `SuiteBrand.cs` | Suite and app names (`SuiteApp.Studio`, `.Metra` = MynaOps assembly alias, `.Draft`, `.Form`) |
+| `SuiteBrand.cs` | Suite and app names (`SuiteApp.Hub`, `.Works`, `.Form`) |
 | `SuiteFonts.cs` | The two typefaces: Apfel Grotezk for names (free stand-in for Studio Grotesk), Mazius Display for large text, both bundled |
-| `SuiteLandmarks.cs` | Draft-parity landmark helpers (`Navigation` / `Main` / `status`) |
-| `SuitePageHeader.cs` | Title + supporting line for a page (the launcher's rail and stage, `SuiteShell`, `SuiteActivityRail`, `SuiteContentSheet`, were removed with the Myna launcher on 2026-11-11) |
+| `SuiteLandmarks.cs` | Landmark helpers (`Navigation` / `Main` / `status`) |
+| `SuitePageHeader.cs` | Title + supporting line for a page |
 | `SuiteIcon.cs`, `SuiteIcons.cs`, `SuiteScale.cs` | Shared glyphs and spacing |
-| `SuiteAppearance.cs`, `SuiteMotion.cs`, `Controls/SuiteThemeSwitch.cs` | Shared light/dark preference (`%LOCALAPPDATA%\OSAS\appearance.json`) and motion preference |
+| `SuiteAppearance.cs`, `SuiteMotion.cs`, `Controls/SuiteThemeSwitch.cs` | Shared light/dark preference (`%LOCALAPPDATA%\AORMS\appearance.json`) and motion preference |
 | `Widgets/PomodoroWidget.cs`, `Widgets/CalculatorWidget.cs` | Floating suite widgets (`ShowOrFocus`) |
 | `brand/`, `tools/Brand` | Marks; run `dotnet run --project tools/Brand -- brand` to redraw |
 | `Controls/FlexBar.cs` | A row of buttons that wraps when the page is narrow |
 
-Accent colours are for fills and marks. Use `SuiteAccentText` for text in the accent colour on a white surface. All four Light Conditions accents (Ember, Midnight, Grove, Dusk) are dark enough for white text and glyphs — no extra border is needed on a filled button for contrast.
+Accent colours are for fills and marks. Use `SuiteAccentText` for text in the accent colour on a white surface. All four accents (Orange `#B83E16`, Mirage `#102C80`, Sea `#166040`, Sand `#5630A0`) are dark enough for white text and glyphs — no extra border is needed on a filled button for contrast.
 
 ## Using it
 Reference the project, then in `App.xaml`:
@@ -49,41 +38,45 @@ Reference the project, then in `App.xaml`:
 ```xml
 <ResourceDictionary.MergedDictionaries>
     <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
-    <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteColors.xaml"/>
-    <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteAccent.Orange.xaml"/>  <!-- or .Mirage, .Sea, .Sand -->
-    <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteStyles.xaml"/>
+    <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteColors.xaml"/>
+    <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteAccent.Orange.xaml"/>  <!-- or .Mirage, .Sea, .Sand -->
+    <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteStyles.xaml"/>
 </ResourceDictionary.MergedDictionaries>
 <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Light">
         <ResourceDictionary.MergedDictionaries>
-            <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteLight.Orange.xaml"/>
+            <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteLight.Orange.xaml"/>
         </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
     <ResourceDictionary x:Key="Default">
         <ResourceDictionary.MergedDictionaries>
-            <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteDark.Orange.xaml"/>
+            <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteDark.Orange.xaml"/>
         </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
         <ResourceDictionary.MergedDictionaries>
-            <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteDark.Orange.xaml"/>
+            <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteDark.Orange.xaml"/>
         </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
     <ResourceDictionary x:Key="HighContrast">
         <ResourceDictionary.MergedDictionaries>
-            <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteHighContrast.xaml"/>
+            <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteHighContrast.xaml"/>
         </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
 </ResourceDictionary.ThemeDictionaries>
 ```
 
-On each navigation pane: `O.Ui.SuiteNavigation.Apply(navigationView, O.Ui.SuiteApp.Studio);`. Theme: `SuiteThemeSwitch.Attach(window)` or `SuiteAppearance.Apply(window)`.
-
-## Structure the apps share
-A menu bar, a left navigation pane (or activity rail) with destinations, and the page beside it. MynaHub and MynaOps use their own tab rows over the page; MynaCAD its own shell. (The Myna launcher's rail was removed on 2026-11-11.) The library holds the look; each app keeps its own pages.
+On each navigation pane: `Aorms.Ui.SuiteNavigation.Apply(navigationView, Aorms.Ui.SuiteApp.Works);`. Theme: `SuiteThemeSwitch.Attach(window)` or `SuiteAppearance.Apply(window)`.
 
 ## Building
-The apps reference this project by relative path (`..\..\..\MynaUI\O.Ui\O.Ui.csproj`), so clone `HolagundiWorks/AORMS-UI` beside them as the folder name `MynaUI`. The assembly name remains `O.Ui`. It targets Windows App SDK 1.6, the lowest version either app uses.
+
+```bash
+dotnet build Aorms.Ui/Aorms.Ui.csproj        # Windows (WinUI)
+cd design-tokens && npm run build && npm test
+```
+
+The brand generator uses System.Drawing and runs on Windows: `dotnet run --project tools/Brand -- brand`. It writes marks, icons, tiles and
+the name lockups.
 
 ## Licence
 The code is MIT licensed (`LICENSE`). The marks in `brand/` are not; see `brand/LICENSE.md`.

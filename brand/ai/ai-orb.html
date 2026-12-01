@@ -3,15 +3,15 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* ---------------------------------------------------------------
-   OSAS AI Orb — single dark theme, intentional visual commitment
+   AORMS AI Orb — single dark theme, intentional visual commitment
    Layout: full-viewport centered scene, orb + aura + ring mark
-   Colors: Ember #B83E16 · Dusk #5630A0 · Midnight #102C80 · Grove #166040
+   Colors: orange #B83E16 · violet #5630A0 · blue #102C80 · green #166040
    --------------------------------------------------------------- */
 :root {
-  --ember:    #B83E16;
-  --dusk:     #5630A0;
-  --midnight: #102C80;
-  --grove:    #166040;
+  --c-orange:    #B83E16;
+  --c-violet:     #5630A0;
+  --c-blue: #102C80;
+  --c-green:    #166040;
   --bg:       #06060c;
   --label:    #8892a4;
   color-scheme: dark;
@@ -229,8 +229,8 @@ body::before {
   border-radius: 50%;
   flex-shrink: 0;
 }
-.pip-l { background: var(--ember);    box-shadow: 0 0 4px 1px rgba(184,62,22,0.6); }
-.pip-r { background: var(--midnight); box-shadow: 0 0 4px 1px rgba(16,44,128,0.6); }
+.pip-l { background: var(--c-orange);    box-shadow: 0 0 4px 1px rgba(184,62,22,0.6); }
+.pip-r { background: var(--c-blue); box-shadow: 0 0 4px 1px rgba(16,44,128,0.6); }
 
 @keyframes label-breathe {
   0%, 100% { opacity: 0.5; }
@@ -271,9 +271,9 @@ body::before {
   <div class="p-orbit ccw t26"> <div class="p-dot grove"></div></div>
 </div>
 
-<div class="label" role="img" aria-label="OSAS AI">
+<div class="label" role="img" aria-label="AORMS AI">
   <span class="pip pip-l"></span>
-  <span>OSAS — AI</span>
+  <span>AORMS — AI</span>
   <span class="pip pip-r"></span>
 </div>
 

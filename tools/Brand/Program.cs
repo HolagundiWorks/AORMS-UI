@@ -1,6 +1,6 @@
 // Draws the suite's marks and writes PNG, ICO and lockup files for each app:   dotnet run --project tools/Brand -- <output folder>
 // The mark is the same in every app, redrawn as geometry so it can be made in any colour at any size: a half ring open to the right, a smaller
-// half ring below, and a ring at the centre, on a plate in the app's colour (docs/BRANDING.md in the MynaHub repository). The AI agent has its own artwork:
+// half ring below, and a ring at the centre, on a plate in the app's colour (docs/04-design/BRAND_GUIDELINES.md in AORMS-Hub). The AI agent has its own artwork:
 // the ring, lit, turning through all four colours.
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -9,10 +9,10 @@ using System.Drawing.Text;
 
 var output = args.Length > 0 ? args[0] : Path.Combine(AppContext.BaseDirectory, "brand");
 // The suite palette. The AI orb uses the four gold gradient stops.
-var mirage = ColorTranslator.FromHtml("#102C80"); // Midnight (MynaCAD)
-var flame = ColorTranslator.FromHtml("#B83E16");  // Ember (MynaHub)
-var sea = ColorTranslator.FromHtml("#166040");    // Grove (Myna3D)
-var sand = ColorTranslator.FromHtml("#5630A0");   // Dusk (MynaOps)
+var mirage = ColorTranslator.FromHtml("#102C80"); // blue
+var flame = ColorTranslator.FromHtml("#B83E16");  // orange (AORMS-Hub)
+var sea = ColorTranslator.FromHtml("#166040");    // green (AORMS-Form)
+var sand = ColorTranslator.FromHtml("#5630A0");   // violet (AORMS-Works)
 var white = Color.White;
 var ink = mirage;
 var inkSoft = ColorTranslator.FromHtml("#3E56A0");
@@ -20,23 +20,21 @@ var glow = new[] { "#F0C840", "#D4980E", "#9B6000", "#6B4000" }.Select(ColorTran
 
 var apps = new (string Folder, string Name, Color Plate, Color Glyph)[]
 {
-    ("studio", "MynaHub", flame, white),
-    ("draft", "MynaCAD", mirage, white),
-    ("form", "Myna3D", sea, white),
-    ("coreop", "MynaOps", sand, white),
-    ("launcher", "Myna", ColorTranslator.FromHtml("#000000"), white),
+    ("hub", "AORMS-Hub", flame, white),
+    ("works", "AORMS-Works", sand, white),
+    ("form", "AORMS-Form", sea, white),
+    ("suite", "AORMS", ColorTranslator.FromHtml("#000000"), white),
 };
 
 foreach (var (folder, name, plate, glyph) in apps)
 {
     var dir = Path.Combine(output, folder);
     Directory.CreateDirectory(dir);
-    // The folder "launcher" (kept under that name) holds the AI agent's orb: the mark lit by all four app colours. The launcher app was removed on
-    // 2026-11-11; the orb stays as the AI agent's mark in MynaOps and MynaCAD. Every app wears the mark on its own colour.
-    Bitmap Drawn(int s, bool full = true) => folder == "launcher" ? Orb(s, mirage, glow) : Mark(s, plate, glyph, full);
+        // The folder "suite" holds the suite mark: the mark lit by all four colours (the AI agent wears it too). Every app wears the mark on its colour.
+    Bitmap Drawn(int s, bool full = true) => folder == "suite" ? Orb(s, mirage, glow) : Mark(s, plate, glyph, full);
     Drawn(1024).Save(Path.Combine(dir, "mark.png"), ImageFormat.Png);
     Drawn(256).Save(Path.Combine(dir, "mark-256.png"), ImageFormat.Png);
-    Ico(Path.Combine(dir, "app.ico"), plate, glyph, folder == "launcher" ? s => Orb(s, mirage, glow) : null);
+    Ico(Path.Combine(dir, "app.ico"), plate, glyph, folder == "suite" ? s => Orb(s, mirage, glow) : null);
     Lockup(name, plate, glyph).Save(Path.Combine(dir, "lockup.png"), ImageFormat.Png);
     Lockup(name, plate, glyph, plated: true).Save(Path.Combine(dir, "lockup-plated.png"), ImageFormat.Png);
     File.WriteAllText(Path.Combine(dir, "mark.svg"), Svg(name, plate, glyph));
@@ -54,7 +52,7 @@ Directory.CreateDirectory(orbDir);
 foreach (var size in new[] { 1024, 256, 64 })
     Orb(size, mirage, glow).Save(Path.Combine(orbDir, $"ai-orb-{size}.png"), ImageFormat.Png);
 File.WriteAllText(Path.Combine(orbDir, "ai-orb.svg"), OrbSvg(mirage, glow));
-Sheet(apps.Take(4).ToArray(), mirage, flame, sea, sand, glow).Save(Path.Combine(output, "brand-sheet.png"), ImageFormat.Png);
+Sheet(apps.Take(3).ToArray(), mirage, flame, sea, sand, glow).Save(Path.Combine(output, "brand-sheet.png"), ImageFormat.Png);
 Console.WriteLine("Written to " + output);
 
 // The same mark as geometry in a 194 by 194 box: a half ring open to the right (radius 69, stroke 18), a smaller half ring below
@@ -160,7 +158,7 @@ static Bitmap Lockup(string name, Color plate, Color glyph, bool plated = false)
         using var white = new SolidBrush(Color.White);
         g.FillPath(white, back);
     }
-    if (name == "Myna")
+    if (name == "AORMS")
     {
         using var orb = Orb(560, ColorTranslator.FromHtml("#102C80"), new Color[4]);
         g.DrawImage(orb, 40, 40, 560, 560);
@@ -175,14 +173,13 @@ static Bitmap Lockup(string name, Color plate, Color glyph, bool plated = false)
     g.DrawString(name, title, inkBrush, 650, 150);
     var useCase = name switch
     {
-        "MynaHub" => "Company, people and approvals",
-        "MynaCAD" => "Drafting",
-        "MynaOps" => "Quantities, estimates and billing",
-        "Myna3D" => "3D and BIM modelling",
+        "AORMS-Hub" => "Office, projects and portals",
+        "AORMS-Works" => "Drafting, take-off and estimating",
+        "AORMS-Form" => "3D and BIM modelling",
         _ => "Architecture, engineering and operations",
     };
     g.DrawString(useCase, line, softBrush, 660, 360);
-    g.DrawString(name == "Myna" ? "The suite" : "An app of Myna", small, softBrush, 660, 440);
+    g.DrawString(name == "AORMS" ? "The suite" : "An app of AORMS", small, softBrush, 660, 440);
     return bitmap;
 }
 
@@ -220,7 +217,7 @@ static void Ico(string path, Color plate, Color glyph, Func<int, Bitmap>? draw =
 }
 
 // The AI agent (design file AI Orb.html, kept as ai/ai-orb.html, is the animated master): a dark sphere lit by four soft lobes, one in each app colour
-// (Ember upper left, Dusk upper right, Midnight lower right, Grove lower left), the suite mark in white with round ends, and four small coloured
+// (orange upper left, violet upper right, blue lower right, green lower left), the suite mark in white with round ends, and four small coloured
 // particles orbiting it. The still image is the first frame.
 static void Lobe(Graphics g, float cx, float cy, float rx, float ry, Color c, int alpha)
 {
@@ -321,14 +318,14 @@ static Bitmap Sheet((string Folder, string Name, Color Plate, Color Glyph)[] app
     using var mono = new Font("Consolas", 13, FontStyle.Regular, GraphicsUnit.Pixel);
     using var inkBrush = new SolidBrush(mirage);
     using var dimBrush = new SolidBrush(ColorTranslator.FromHtml("#5C6B73"));
-    g.DrawString("Myna brand", title, inkBrush, 60, 36);
-    g.DrawString("One mark. Four colours. Each app wears one; Myna and the AI agent wear all four.", text, dimBrush, 64, 112);
+    g.DrawString("AORMS brand", title, inkBrush, 60, 36);
+    g.DrawString("One mark. Each app wears its colour; the suite and the AI agent wear all four.", text, dimBrush, 64, 112);
     var swatches = new (string Name, string App, Color Colour, Color On)[]
     {
-        ("Midnight", "MynaCAD", mirage, Color.White),
-        ("Ember", "MynaHub", flame, Color.White),
-        ("Grove", "Myna3D", sea, Color.White),
-        ("Dusk", "MynaOps", sand, Color.White),
+        ("Orange", "AORMS-Hub", flame, Color.White),
+        ("Sand", "AORMS-Works", sand, Color.White),
+        ("Sea", "AORMS-Form", sea, Color.White),
+        ("Mirage", "AI agent", mirage, Color.White),
     };
     for (var i = 0; i < swatches.Length; i++)
     {
@@ -359,6 +356,6 @@ static Bitmap Sheet((string Folder, string Name, Color Plate, Color Glyph)[] app
     using (var orb = Orb(256, mirage, glow))
         g.DrawImage(orb, 60, 830, 190, 190);
     g.DrawString("A dark sphere lit by four lobes, one in each app colour, the suite mark in white, and four coloured\nparticles orbiting. ai/ai-orb.html is the animated master (design file); ai-orb.svg and the PNGs are its first frame.", text, dimBrush, 280, 860);
-    g.DrawString("Type: app names in Apfel Grotezk, display in Mazius Display (both SIL OFL, bundled in O.Ui). This sheet is drawn in Segoe UI.", mono, dimBrush, 60, 1030);
+    g.DrawString("Type: app names in Apfel Grotezk, display in Mazius Display (both SIL OFL, bundled in Aorms.Ui). This sheet is drawn in Segoe UI.", mono, dimBrush, 60, 1030);
     return bitmap;
 }

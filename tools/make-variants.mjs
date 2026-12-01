@@ -1,21 +1,21 @@
 // Generates the per-app theme files from the templates, so there is one place to change how a theme is built.
 //   node tools/make-variants.mjs
-// Each app has an accent from the suite palette (docs/BRANDING.md in O-Studio): O-Studio Ember, O-Draft Midnight,
-// O-Form Grove, O-CoreOp Dusk. The accents are in Themes/SuiteAccent.<Name>.xaml.
+// Each app has an accent: AORMS-Hub Orange, AORMS-Works Sand, AORMS-Form Sea; Mirage is the spare blue. The accents are in
+// Themes/SuiteAccent.<Name>.xaml; the AORMS-UI tokens (design-tokens/) replace them.
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "O.Ui", "Themes");
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "Aorms.Ui", "Themes");
 
 const accents = {
-  Orange: { app: "O-Studio", accent: "#B83E16", hover: "#A03212", pressed: "#8C2A10", text: "#B83E16", wash: "#F8E8E0", on: "#FFFFFF",
+  Orange: { app: "AORMS-Hub", accent: "#B83E16", hover: "#A03212", pressed: "#8C2A10", text: "#B83E16", wash: "#F8E8E0", on: "#FFFFFF",
     dark: { accent: "#E0703A", hover: "#EA8456", pressed: "#C85F2A", text: "#E0703A", wash: "#3A2218", on: "#0B1020" } },
-  Mirage: { app: "O-Draft", accent: "#102C80", hover: "#0C2470", pressed: "#081C60", text: "#102C80", wash: "#E4E8F8", on: "#FFFFFF",
+  Mirage: { app: "spare", accent: "#102C80", hover: "#0C2470", pressed: "#081C60", text: "#102C80", wash: "#E4E8F8", on: "#FFFFFF",
     dark: { accent: "#6F8FF0", hover: "#86A2F5", pressed: "#5B7BE0", text: "#7C9BFF", wash: "#1C2A50", on: "#0B1020" } },
-  Sea: { app: "O-Form", accent: "#166040", hover: "#125236", pressed: "#0E422C", text: "#166040", wash: "#E4F0EA", on: "#FFFFFF",
+  Sea: { app: "AORMS-Form", accent: "#166040", hover: "#125236", pressed: "#0E422C", text: "#166040", wash: "#E4F0EA", on: "#FFFFFF",
     dark: { accent: "#3FBF8A", hover: "#5ACFA0", pressed: "#2FA874", text: "#3FBF8A", wash: "#14302A", on: "#0B1020" } },
-  Sand: { app: "O-CoreOp", accent: "#5630A0", hover: "#4A289A", pressed: "#3E2080", text: "#5630A0", wash: "#EEE8F8", on: "#FFFFFF",
+  Sand: { app: "AORMS-Works", accent: "#5630A0", hover: "#4A289A", pressed: "#3E2080", text: "#5630A0", wash: "#EEE8F8", on: "#FFFFFF",
     dark: { accent: "#A78BFA", hover: "#B9A2FB", pressed: "#9370E6", text: "#A78BFA", wash: "#2A2250", on: "#0B1020" } },
 };
 
@@ -39,8 +39,8 @@ for (const [name, a] of Object.entries(accents)) {
   for (const file of ["SuiteLight", "SuiteNavigation"]) {
     const template = fs.readFileSync(path.join(root, "templates", `${file}.template.xaml`), "utf8");
     const merge = `<ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteColors.xaml"/>
-        <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteAccent.${name}.xaml"/>
+        <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteColors.xaml"/>
+        <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteAccent.${name}.xaml"/>
     </ResourceDictionary.MergedDictionaries>`;
     fs.writeFileSync(path.join(root, `${file}.${name}.xaml`), template.replace("<!--MERGE-->", merge).replace("__APP__", a.app));
   }
@@ -66,8 +66,8 @@ for (const [name, a] of Object.entries(accents)) {
   {
     const template = fs.readFileSync(path.join(root, "templates", "SuiteDark.template.xaml"), "utf8");
     const merge = `<ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteColors.Dark.xaml"/>
-        <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteAccent.${name}.Dark.xaml"/>
+        <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteColors.Dark.xaml"/>
+        <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteAccent.${name}.Dark.xaml"/>
     </ResourceDictionary.MergedDictionaries>`;
     fs.writeFileSync(path.join(root, `SuiteDark.${name}.xaml`), template.replace("<!--MERGE-->", merge).replace("__APP__", a.app));
   }
