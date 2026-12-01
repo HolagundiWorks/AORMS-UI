@@ -1,7 +1,7 @@
 # @aorms/ui-tokens — AORMS-UI design tokens
 
-One token source for the AORMS Suite ([`docs/04-design/DESIGN_TOKENS.md`](../../docs/04-design/DESIGN_TOKENS.md), ADR-0008), generating
-each platform's native theme:
+The one token source of the AORMS Suite, kept in AORMS-UI for the web, desktop and mobile apps alike (owner decision 2026-12-01; AORMS
+repository `docs/04-design/DESIGN_TOKENS.md`, ADR-0008). It generates each platform's native theme:
 
 | Output | Consumer | Use |
 |---|---|---|
@@ -9,7 +9,7 @@ each platform's native theme:
 | `dist/xaml/AormsTokens.Light.xaml`, `.Dark.xaml` | AORMS-Works (WinUI 3) | `Aorms<Name>Color` / `Aorms<Name>Brush`, `AormsSpace01…09`, `AormsBorder*`, `AormsRadiusSurface`, `AormsFont*` |
 | `dist/compose/AormsTokens.kt` | AORMS-Mobile (Jetpack Compose) | `AormsTokens.light` / `.dark` (`AormsColors`), spacing in `dp` |
 
-The values are the existing ones, not new choices: AORMS web (`web/app/globals.scss`, `docs/esti/AORMS-WEB-BRANDING-GUIDE.md`) and IBM
+The values are the existing ones, not new choices: AORMS web (AORMS repository `web/app/globals.scss`, `docs/esti/AORMS-WEB-BRANDING-GUIDE.md`) and IBM
 Carbon v11 themes white and g100 (`@carbon/themes` 11.86.0, read from the installed package). Three dark-theme values with no existing
 source use Carbon palette colours (Gray 20, Gray 30, Orange 40) and are marked in the token file.
 
@@ -21,5 +21,5 @@ npm run build   # regenerate dist/ after changing tokens/aorms.tokens.json
 npm test        # parity, contrast (WCAG AA), source values, every token on every platform, dist/ freshness
 ```
 
-`dist/` is committed so that AORMS-Works and AORMS-Mobile, which live in other repositories, can copy a pinned version. MIT licence
-(ADR-0012).
+`dist/` is committed so that each app's repository (AORMS for the web Hub, AORMS-Works, AORMS-Mobile) copies a pinned version of the
+generated files; no app keeps its own colour values. MIT licence, like the rest of AORMS-UI.

@@ -1,5 +1,10 @@
 # MynaUI
 
+> **AORMS-UI (2026-12-01).** This repository is becoming **AORMS-UI**, the design system of the AORMS Suite, and the one home of its design
+> tokens for the web, desktop and mobile apps (owner decision). [`design-tokens/`](design-tokens/README.md) holds the token source and its
+> generated CSS (AORMS-Hub), XAML (AORMS-Works) and Compose (AORMS-Mobile). `O.Ui` below is the WinUI implementation; moving its
+> hand-kept `Themes/` onto the generated XAML is the next step. Suite plan: AORMS repository `docs/README.md`.
+
 WinUI 3 class library **`O.Ui`** (folder `MynaUI/O.Ui/`). **HCW.ui / `Hcw.Ui` is retired** — use this repository only. The shared design of the **MynaHub suite**: colours, text styles, control defaults, marks, suite shell chrome, and a few layout controls. User-visible app names and file terms match **`docs/SUITE.md`** in any suite app repo (section 7). MynaHub (the office app) and MynaOps (quantities, estimates and billing) use it now; Myna uses the activity-rail shell; MynaCAD (drafting) is meant to follow. Targets .NET 8 under the MIT licence (the marks in `brand/` are separate, see `brand/LICENSE.md`). MIT code can be used inside MynaOps, which is AGPL-3.0, and inside MynaCAD, which is MIT or Apache-2.0.
 
 | App | Accent file | Colour |

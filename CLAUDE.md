@@ -1,5 +1,12 @@
 # MynaUI: rules for coding agents
 
+> **AORMS-UI (2026-12-01).** This repository is AORMS-UI: all design tokens of the AORMS Suite live here, for web, desktop and mobile.
+> Change colours, type, spacing and borders in `design-tokens/tokens/aorms.tokens.json`, run `npm run build` and `npm test` in
+> `design-tokens/`, and copy the generated files into the apps; never set a token value in an app. The suite's colour rule (AORMS ADR-0008,
+> owner answer Q-6) is ink and white for structure and Radiant Orange for activity only, with no per-app accent fills. **Not adopted yet in
+> `O.Ui`:** its `Themes/` still hold the pure-white/pure-black themes and per-app accents described below; replacing them with the
+> generated XAML changes every app that references `O.Ui`, so it is its own step with all three builds.
+
 `MynaUI` is the shared WinUI 3 library of the Myna suite (assembly `O.Ui`): themes, controls, brand art and the brand generator. It is consumed by MynaHub (MynaHub), MynaOps (MynaOps) and MynaCAD (MynaCAD) through relative project references (`..\..\..\MynaUI`), so the folder must stay named `MynaUI` beside the other repos. Brand guide: `docs/BRANDING.md` in any app repo (identical copies).
 
 ## Rules
