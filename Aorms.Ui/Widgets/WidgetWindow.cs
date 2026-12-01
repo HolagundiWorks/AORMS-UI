@@ -3,7 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using WinRT.Interop;
 
-namespace O.Ui.Widgets;
+namespace Aorms.Ui.Widgets;
 
 /// <summary>Floating suite widget base: stay-on-top, opacity, and a right-click menu.</summary>
 public abstract class WidgetWindow : Window

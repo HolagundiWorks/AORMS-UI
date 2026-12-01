@@ -2,7 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
-namespace O.Ui;
+namespace Aorms.Ui;
 
 /// <summary>FontIcon sized for the activity rail or compact nav/tool chrome.</summary>
 public sealed class SuiteIcon : FontIcon

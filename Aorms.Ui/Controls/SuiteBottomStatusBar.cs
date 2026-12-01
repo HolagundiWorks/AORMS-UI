@@ -3,10 +3,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
-namespace O.Ui.Controls;
+namespace Aorms.Ui.Controls;
 
 /// <summary>
-/// O-Draft bottom status row: full width, status surface, hairline top border, scrollable left cluster and fixed right cluster.
+/// AORMS-Works bottom status row: full width, status surface, hairline top border, scrollable left cluster and fixed right cluster.
 /// </summary>
 public sealed class SuiteBottomStatusBar : UserControl
 {

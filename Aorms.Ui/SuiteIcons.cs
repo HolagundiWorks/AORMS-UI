@@ -1,4 +1,4 @@
-namespace O.Ui;
+namespace Aorms.Ui;
 
 /// <summary>Segoe Fluent Icons glyphs used by the shared suite rail and widgets.</summary>
 public static class SuiteIcons

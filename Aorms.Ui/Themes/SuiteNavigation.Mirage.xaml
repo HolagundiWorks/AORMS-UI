@@ -4,8 +4,8 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
         <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteColors.xaml"/>
-        <ResourceDictionary Source="ms-appx:///O.Ui/Themes/SuiteAccent.Mirage.xaml"/>
+        <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteColors.xaml"/>
+        <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/SuiteAccent.Mirage.xaml"/>
     </ResourceDictionary.MergedDictionaries>
     <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="{StaticResource SuiteInk}"/>
     <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="{StaticResource SuiteAccentWash}"/>

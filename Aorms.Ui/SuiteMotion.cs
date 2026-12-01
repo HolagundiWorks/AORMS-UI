@@ -3,7 +3,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
 using Windows.UI.ViewManagement;
 
-namespace O.Ui;
+namespace Aorms.Ui;
 
 /// <summary>Honours the system “animation effects” preference for suite page transitions.</summary>
 public static class SuiteMotion

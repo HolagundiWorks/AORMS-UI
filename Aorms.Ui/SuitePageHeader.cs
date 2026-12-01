@@ -3,7 +3,7 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 
-namespace O.Ui;
+namespace Aorms.Ui;
 
 /// <summary>Title + supporting line for a suite stage page.</summary>
 public sealed class SuitePageHeader : StackPanel

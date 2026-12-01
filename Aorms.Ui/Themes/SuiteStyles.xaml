@@ -36,7 +36,7 @@
             <CornerRadius x:Key="SuiteCornerControl">4</CornerRadius>
             <CornerRadius x:Key="SuiteCornerChip">4</CornerRadius>
             <CornerRadius x:Key="SuiteCornerCard">4</CornerRadius>
-            <!-- Compact density, taken from the polished O-Draft shell (its docs/UI_TOKENS.md): a 4 px spacing scale, 26 px controls, 12 / 13 / 18 type and 4 px corners. -->
+            <!-- Compact density, taken from the polished AORMS-Works shell (its docs/UI_TOKENS.md): a 4 px spacing scale, 26 px controls, 12 / 13 / 18 type and 4 px corners. -->
             <x:Double x:Key="Space1">4</x:Double>
             <x:Double x:Key="Space2">8</x:Double>
             <x:Double x:Key="Space3">12</x:Double>

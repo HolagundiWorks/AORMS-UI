@@ -3,10 +3,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
-namespace O.Ui.Controls;
+namespace Aorms.Ui.Controls;
 
 /// <summary>
-/// Floating Ask stack from O-Draft: optional reply card, then the input pill (avatar, field, send).
+/// Floating Ask stack from AORMS-Works: optional reply card, then the input pill (avatar, field, send).
 /// </summary>
 public sealed class SuiteAskBar : StackPanel
 {
@@ -16,7 +16,7 @@ public sealed class SuiteAskBar : StackPanel
     public TextBox Input { get; }
     public Button Send { get; }
 
-    /// <summary>The "+" button. By default it attaches a text file (up to 64 KB) to the question; an app can set <see cref="AttachAction"/> to do something else (O-Draft imports the file).</summary>
+    /// <summary>The "+" button. By default it attaches a text file (up to 64 KB) to the question; an app can set <see cref="AttachAction"/> to do something else (AORMS-Works imports the file).</summary>
     public Button Attach { get; }
 
     /// <summary>What "+" does instead of attaching a text file.</summary>

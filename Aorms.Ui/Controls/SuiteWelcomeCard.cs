@@ -4,10 +4,10 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 
-namespace O.Ui.Controls;
+namespace Aorms.Ui.Controls;
 
 /// <summary>
-/// The suite's welcome card, as O-Studio shows it: the app's lockup (mark, name, role, suite line), a short note on what the app
+/// The suite's welcome card, as AORMS-Hub shows it: the app's lockup (mark, name, role, suite line), a short note on what the app
 /// does here, the developer credit, then the app's own buttons. Every app puts its start choices in <see cref="Actions"/> and
 /// <see cref="Extra"/> so the first screen reads alike across the suite.
 /// </summary>

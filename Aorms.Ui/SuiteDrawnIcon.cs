@@ -5,10 +5,10 @@ using Microsoft.UI.Xaml.Shapes;
 using Windows.Foundation;
 using Windows.UI;
 
-namespace O.Ui;
+namespace Aorms.Ui;
 
 /// <summary>
-/// The line-drawn marks of the status row, the same drawings O-Draft uses in its bottom bar (24 x 24, stroke 1.5, shown at 16):
+/// The line-drawn marks of the status row, the same drawings AORMS-Works uses in its bottom bar (24 x 24, stroke 1.5, shown at 16):
 /// <c>sun</c> (light theme is on), <c>moon</c> (dark theme is on) and <c>agent</c> (the AI assistant: three circles).
 /// The ink follows the suite theme.
 /// </summary>

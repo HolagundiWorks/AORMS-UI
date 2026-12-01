@@ -1,13 +1,13 @@
 using System.Data;
 using System.Globalization;
-using O.Ui.Controls;
+using Aorms.Ui.Controls;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 
-namespace O.Ui.Widgets;
+namespace Aorms.Ui.Widgets;
 
 /// <summary>
 /// Floating suite calculator. Evaluates ordinary arithmetic expressions.

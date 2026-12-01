@@ -8,7 +8,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
 using Windows.Foundation;
 
-namespace O.Ui.Widgets;
+namespace Aorms.Ui.Widgets;
 
 /// <summary>
 /// Dial-only Pomodoro: 5–60 minutes in steps of 5 (default 25). Drag the crown to set;

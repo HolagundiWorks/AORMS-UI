@@ -2,7 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Windows.Foundation;
 
-namespace O.Ui.Controls;
+namespace Aorms.Ui.Controls;
 
 /// <summary>Lays buttons out in a row that wraps onto the next line when the page is narrow.</summary>
 public sealed class FlexBar : Panel

@@ -1,9 +1,9 @@
 using Microsoft.UI.Xaml;
 
-namespace O.Ui;
+namespace Aorms.Ui;
 
 /// <summary>
-/// Shared layout for the floating Ask bar at the bottom of O-Studio, O-CoreOp and O-Draft (pill + optional reply card above).
+/// Shared layout for the floating Ask bar at the bottom of AORMS-Hub, AORMS-Works (pill + optional reply card above).
 /// </summary>
 public static class SuiteAskChrome
 {

@@ -3,11 +3,11 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
-namespace O.Ui.Controls;
+namespace Aorms.Ui.Controls;
 
 /// <summary>
 /// The light/dark button of the bottom status row, bound to <see cref="SuiteAppearance"/>. It is the same icon button as
-/// O-Draft's (a drawn sun while light is on, a moon while dark is on), so every app's status row reads alike.
+/// AORMS-Works's (a drawn sun while light is on, a moon while dark is on), so every app's status row reads alike.
 /// </summary>
 public sealed class SuiteThemeSwitch : Button
 {
@@ -60,7 +60,7 @@ public sealed class SuiteThemeSwitch : Button
 
     void Sync()
     {
-        // The mark shows the theme that is on, as in O-Draft: sun for light, moon for dark.
+        // The mark shows the theme that is on, as in AORMS-Works: sun for light, moon for dark.
         _icon.Kind = SuiteAppearance.IsDark ? "moon" : "sun";
         var tip = SuiteAppearance.IsDark ? "Dark theme — click for light" : "Light theme — click for dark";
         ToolTipService.SetToolTip(this, tip);

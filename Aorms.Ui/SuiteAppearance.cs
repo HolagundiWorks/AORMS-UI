@@ -2,11 +2,11 @@ using System.Text.Json;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 
-namespace O.Ui;
+namespace Aorms.Ui;
 
 /// <summary>
 /// Shared light/dark preference for the suite
-/// (<c>%LOCALAPPDATA%\O-Studio\appearance.json</c>), kept in sync with O-Draft's
+/// (<c>%LOCALAPPDATA%\AORMS-Hub\appearance.json</c>), kept in sync with AORMS-Works's
 /// <c>SuiteAppearancePrefs</c> contract.
 /// </summary>
 public static class SuiteAppearance

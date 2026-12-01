@@ -2,7 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 
-namespace O.Ui;
+namespace Aorms.Ui;
 
 /// <summary>
 /// Draft-parity landmark helpers for suite shells (Navigation / Main / status).
