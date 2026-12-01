@@ -1,0 +1,18 @@
+{
+  "name": "@aorms/ui-tokens",
+  "version": "0.1.0",
+  "description": "AORMS-UI design tokens: one W3C Design Tokens source generating CSS (AORMS-Hub), XAML (AORMS-Works) and Jetpack Compose (AORMS-Mobile).",
+  "license": "MIT",
+  "type": "module",
+  "files": ["tokens", "src", "dist"],
+  "exports": {
+    ".": "./src/build.mjs",
+    "./tokens.json": "./tokens/aorms.tokens.json",
+    "./css": "./dist/css/aorms-tokens.css"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
