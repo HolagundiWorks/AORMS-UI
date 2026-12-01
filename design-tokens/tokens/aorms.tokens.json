@@ -1,5 +1,5 @@
 {
-  "$description": "AORMS-UI design tokens (W3C Design Tokens format). Values come from the existing systems, not new choices: AORMS web (web/app/globals.scss, docs/esti/AORMS-WEB-BRANDING-GUIDE.md) and IBM Carbon v11 themes white and g100 (@carbon/themes 11.86.0). See docs/04-design/DESIGN_TOKENS.md.",
+  "$description": "AORMS-UI design tokens (W3C Design Tokens format). Values come from the existing systems, not new choices: AORMS-Hub web (web/app/globals.scss, docs/esti/AORMS-WEB-BRANDING-GUIDE.md) and IBM Carbon v11 themes white and g100 (@carbon/themes 11.86.0). See docs/04-design/DESIGN_TOKENS.md in HolagundiWorks/AORMS-Hub.",
   "color": {
     "light": {
       "background":     { "$type": "color", "$value": "#ffffff", "$description": "Carbon white background" },

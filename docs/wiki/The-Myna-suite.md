@@ -1,5 +1,9 @@
 # The Myna suite
 
+> **History (2026-12-01).** The Myna suite became the **AORMS Suite**: MynaHub → AORMS-Hub (web; the desktop app is frozen), MynaCAD and
+> MynaOps → AORMS-Works (one Windows app, repository `AORMS-Works`), MynaHub Mobile → AORMS-Mobile, MynaUI → AORMS-UI, Myna AI → AORMS-AI,
+> Myna3D → AORMS-Form. This page describes the Myna apps as they shipped. Plan: `HolagundiWorks/AORMS-Hub`, `docs/README.md`.
+
 **Myna** is the name of the suite, a family of Windows apps for architecture and construction practices. Each app is Myna plus a use-case word. There is no app called Myna.
 
 | App | What it is | Repository | Status |

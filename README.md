@@ -1,9 +1,16 @@
-# MynaUI
+# AORMS-UI
 
-> **AORMS-UI (2026-12-01).** This repository is becoming **AORMS-UI**, the design system of the AORMS Suite, and the one home of its design
+> **AORMS-UI (2026-12-01).** This repository is **AORMS-UI**, the design system of the AORMS Suite, and the one home of its design
 > tokens for the web, desktop and mobile apps (owner decision). [`design-tokens/`](design-tokens/README.md) holds the token source and its
 > generated CSS (AORMS-Hub), XAML (AORMS-Works) and Compose (AORMS-Mobile). `O.Ui` below is the WinUI implementation; moving its
-> hand-kept `Themes/` onto the generated XAML is the next step. Suite plan: AORMS repository `docs/README.md`.
+> hand-kept `Themes/` onto the generated XAML is the next step. Suite plan: `HolagundiWorks/AORMS-Hub`, `docs/README.md`.
+>
+> **Names (2026-12-01).** The owner renamed this repository from `MynaUI` to **`HolagundiWorks/AORMS-UI`**, the design system of the
+> **AORMS Suite**: AORMS-Hub (web; formerly the AORMS Office Hub, with the MynaHub desktop app frozen), AORMS-Works (Windows; MynaCAD and
+> MynaOps merged, repository `AORMS-Works`), AORMS-Mobile (Android; formerly MynaHub Mobile), AORMS-AI and AORMS-Form (formerly Myna3D).
+> Two names stay on purpose: the assembly `O.Ui`, and the clone folder `MynaUI`, because the apps reference `..\..\..\MynaUI\O.Ui\O.Ui.csproj`.
+> The Myna names below describe `O.Ui` as it is today (its themes and `SuiteBrand` still carry the Myna apps and their accents); they change when
+> `O.Ui` adopts the generated tokens. Suite plan: `HolagundiWorks/AORMS-Hub`, `docs/README.md`.
 
 WinUI 3 class library **`O.Ui`** (folder `MynaUI/O.Ui/`). **HCW.ui / `Hcw.Ui` is retired** — use this repository only. The shared design of the **MynaHub suite**: colours, text styles, control defaults, marks, suite shell chrome, and a few layout controls. User-visible app names and file terms match **`docs/SUITE.md`** in any suite app repo (section 7). MynaHub (the office app) and MynaOps (quantities, estimates and billing) use it now; Myna uses the activity-rail shell; MynaCAD (drafting) is meant to follow. Targets .NET 8 under the MIT licence (the marks in `brand/` are separate, see `brand/LICENSE.md`). MIT code can be used inside MynaOps, which is AGPL-3.0, and inside MynaCAD, which is MIT or Apache-2.0.
 
@@ -76,7 +83,7 @@ On each navigation pane: `O.Ui.SuiteNavigation.Apply(navigationView, O.Ui.SuiteA
 A menu bar, a left navigation pane (or activity rail) with destinations, and the page beside it. MynaHub and MynaOps use their own tab rows over the page; MynaCAD its own shell. (The Myna launcher's rail was removed on 2026-11-11.) The library holds the look; each app keeps its own pages.
 
 ## Building
-The apps reference this project by relative path (`..\..\..\MynaUI\O.Ui\O.Ui.csproj`), so clone `HolagundiWorks/MynaUI` beside them as the folder name `MynaUI`. The assembly name remains `O.Ui`. It targets Windows App SDK 1.6, the lowest version either app uses.
+The apps reference this project by relative path (`..\..\..\MynaUI\O.Ui\O.Ui.csproj`), so clone `HolagundiWorks/AORMS-UI` beside them as the folder name `MynaUI`. The assembly name remains `O.Ui`. It targets Windows App SDK 1.6, the lowest version either app uses.
 
 ## Licence
 The code is MIT licensed (`LICENSE`). The marks in `brand/` are not; see `brand/LICENSE.md`.

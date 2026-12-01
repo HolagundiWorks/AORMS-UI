@@ -1,4 +1,4 @@
-# MynaUI: rules for coding agents
+# AORMS-UI (formerly MynaUI): rules for coding agents
 
 > **AORMS-UI (2026-12-01).** This repository is AORMS-UI: all design tokens of the AORMS Suite live here, for web, desktop and mobile.
 > Change colours, type, spacing and borders in `design-tokens/tokens/aorms.tokens.json`, run `npm run build` and `npm test` in
@@ -7,7 +7,7 @@
 > `O.Ui`:** its `Themes/` still hold the pure-white/pure-black themes and per-app accents described below; replacing them with the
 > generated XAML changes every app that references `O.Ui`, so it is its own step with all three builds.
 
-`MynaUI` is the shared WinUI 3 library of the Myna suite (assembly `O.Ui`): themes, controls, brand art and the brand generator. It is consumed by MynaHub (MynaHub), MynaOps (MynaOps) and MynaCAD (MynaCAD) through relative project references (`..\..\..\MynaUI`), so the folder must stay named `MynaUI` beside the other repos. Brand guide: `docs/BRANDING.md` in any app repo (identical copies).
+This repository (`HolagundiWorks/AORMS-UI`, renamed from `MynaUI` on 2026-12-01) holds the shared WinUI 3 library of the former Myna suite (assembly `O.Ui`): themes, controls, brand art and the brand generator. It is consumed by MynaHub (frozen; successor AORMS-Hub), MynaOps and MynaCAD (archived; successor AORMS-Works, which keeps its own copy) through relative project references (`..\..\..\MynaUI`), so the clone folder must stay named `MynaUI` beside the other repos, whatever the repository's name. Keep `O.Ui`, `SuiteBrand` and the brand art on the Myna names until the token adoption step replaces them. Brand guide: `docs/BRANDING.md` in any app repo (identical copies).
 
 ## Rules
 - **A change here changes three apps.** After editing `O.Ui`, build all three: `dotnet build native/Adms.Desktop/Adms.Desktop.csproj -c Release -p:Platform=x64` (MynaHub), `dotnet build BBSDesktop/BBSApp/BBSApp.csproj -c Release -p:Platform=x64 -p:WindowsPackageType=None` (MynaOps), `dotnet build apps/aad-winui/Aad.WinUi.csproj -c Release -p:Platform=x64` (MynaCAD). Build this library with `dotnet build O.Ui/O.Ui.csproj`.

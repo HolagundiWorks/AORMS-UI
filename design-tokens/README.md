@@ -9,7 +9,7 @@ repository `docs/04-design/DESIGN_TOKENS.md`, ADR-0008). It generates each platf
 | `dist/xaml/AormsTokens.Light.xaml`, `.Dark.xaml` | AORMS-Works (WinUI 3) | `Aorms<Name>Color` / `Aorms<Name>Brush`, `AormsSpace01…09`, `AormsBorder*`, `AormsRadiusSurface`, `AormsFont*` |
 | `dist/compose/AormsTokens.kt` | AORMS-Mobile (Jetpack Compose) | `AormsTokens.light` / `.dark` (`AormsColors`), spacing in `dp` |
 
-The values are the existing ones, not new choices: AORMS web (AORMS repository `web/app/globals.scss`, `docs/esti/AORMS-WEB-BRANDING-GUIDE.md`) and IBM
+The values are the existing ones, not new choices: AORMS-Hub web (`HolagundiWorks/AORMS-Hub`, `web/app/globals.scss`, `docs/esti/AORMS-WEB-BRANDING-GUIDE.md`) and IBM
 Carbon v11 themes white and g100 (`@carbon/themes` 11.86.0, read from the installed package). Three dark-theme values with no existing
 source use Carbon palette colours (Gray 20, Gray 30, Orange 40) and are marked in the token file.
 

@@ -1,1 +1,1 @@
-Shared WinUI 3 library of the Myna suite. Licence: MIT (marks reserved). Part of the [[The Myna suite|The-Myna-suite]].
+AORMS-UI: design tokens of the AORMS Suite and the WinUI library `O.Ui`. Licence: MIT (marks reserved). History: [[The Myna suite|The-Myna-suite]].
