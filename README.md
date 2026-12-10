@@ -3,6 +3,8 @@
 The design system of the **AORMS Suite** (`HolagundiWorks/AORMS-UI`) and the one home of its design tokens for the web, desktop and mobile
 apps. Suite plan: `HolagundiWorks/AORMS-Hub`, `docs/README.md`.
 
+See the [AORMS Suite naming standards](https://github.com/HolagundiWorks/AORMS-Hub/blob/main/docs/ecosystem/BRANDING-STANDARDS.md) for current product and service names.
+
 | Folder | What it is |
 |---|---|
 | [`design-tokens/`](design-tokens/README.md) | The token source (`tokens/aorms.tokens.json`, W3C format) and its generated CSS (AORMS-Hub), XAML (AORMS-Works) and Compose (AORMS-Mobile) |
