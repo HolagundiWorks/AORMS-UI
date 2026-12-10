@@ -1,23 +1,16 @@
 // Generates the per-app theme files from the templates, so there is one place to change how a theme is built.
 //   node tools/make-variants.mjs
 // Each app has an accent: AORMS-Hub Orange, AORMS-Works Sand, AORMS-Form Sea; Mirage is the spare blue. The accents are in
-// Themes/SuiteAccent.<Name>.xaml; the AORMS-UI tokens (design-tokens/) replace them.
+// Themes/SuiteAccent.<Name>.xaml and generated from the canonical token document.
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "Aorms.Ui", "Themes");
 
-const accents = {
-  Orange: { app: "AORMS-Hub", accent: "#B83E16", hover: "#A03212", pressed: "#8C2A10", text: "#B83E16", wash: "#F8E8E0", on: "#FFFFFF",
-    dark: { accent: "#E0703A", hover: "#EA8456", pressed: "#C85F2A", text: "#E0703A", wash: "#3A2218", on: "#0B1020" } },
-  Mirage: { app: "spare", accent: "#102C80", hover: "#0C2470", pressed: "#081C60", text: "#102C80", wash: "#E4E8F8", on: "#FFFFFF",
-    dark: { accent: "#6F8FF0", hover: "#86A2F5", pressed: "#5B7BE0", text: "#7C9BFF", wash: "#1C2A50", on: "#0B1020" } },
-  Sea: { app: "AORMS-Form", accent: "#166040", hover: "#125236", pressed: "#0E422C", text: "#166040", wash: "#E4F0EA", on: "#FFFFFF",
-    dark: { accent: "#3FBF8A", hover: "#5ACFA0", pressed: "#2FA874", text: "#3FBF8A", wash: "#14302A", on: "#0B1020" } },
-  Sand: { app: "AORMS-Works", accent: "#5630A0", hover: "#4A289A", pressed: "#3E2080", text: "#5630A0", wash: "#EEE8F8", on: "#FFFFFF",
-    dark: { accent: "#A78BFA", hover: "#B9A2FB", pressed: "#9370E6", text: "#A78BFA", wash: "#2A2250", on: "#0B1020" } },
-};
+const tokens = JSON.parse(fs.readFileSync(path.join(root, "..", "..", "design-tokens", "tokens", "aorms.tokens.json"), "utf8"));
+const palettes = tokens.$extensions["com.holagundi.aorms.winuiAccentPalettes"];
+const accents = Object.fromEntries(Object.entries(palettes).map(([name, { app, light, dark }]) => [name, { app, ...light, dark }]));
 
 for (const [name, a] of Object.entries(accents)) {
   fs.writeFileSync(

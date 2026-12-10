@@ -103,3 +103,28 @@ test("the committed dist/ is what the token file generates (rebuild after changi
     assert.equal(readFileSync(join(here, "dist", rel), "utf8"), readFileSync(join(out, rel), "utf8"), `dist/${rel} is stale: run npm run build`);
   }
 });
+
+test("WinUI accent source preserves the shipped roles in both themes", () => {
+  const root = new URL("../../", import.meta.url);
+  const source = JSON.parse(readFileSync(new URL("design-tokens/tokens/aorms.tokens.json", root), "utf8"));
+  const palettes = source.$extensions["com.holagundi.aorms.winuiAccentPalettes"];
+  assert.deepEqual(Object.keys(palettes).sort(), ["Mirage", "Orange", "Sand", "Sea"]);
+  const keys = {
+    accent: "SuiteAccent", hover: "SuiteAccentHover", pressed: "SuiteAccentPressed",
+    text: "SuiteAccentText", wash: "SuiteAccentWash", on: "SuiteOnAccent",
+  };
+  for (const [name, palette] of Object.entries(palettes)) {
+    for (const [mode, suffix] of [["light", ""], ["dark", ".Dark"]]) {
+      const colors = palette[mode];
+      const xaml = readFileSync(new URL(`Aorms.Ui/Themes/SuiteAccent.${name}${suffix}.xaml`, root), "utf8");
+      for (const [role, key] of Object.entries(keys)) {
+        assert.match(colors[role], /^#[0-9A-F]{6}$/);
+        assert.ok(xaml.includes(`<Color x:Key="${key}">${colors[role]}</Color>`), `${name} ${mode} ${role}`);
+      }
+      for (const key of ["accent", "hover", "pressed"]) {
+        assert.ok(contrast(colors.on, colors[key]) >= 4.5, `${name} ${mode} ${key}`);
+      }
+      assert.ok(contrast(colors.text, colors.wash) >= 4.5, `${name} ${mode} wash`);
+    }
+  }
+});

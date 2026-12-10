@@ -1,5 +1,85 @@
 {
   "$description": "AORMS-UI design tokens (W3C Design Tokens format). Values come from the existing systems, not new choices: AORMS-Hub web (web/app/globals.scss, docs/esti/AORMS-WEB-BRANDING-GUIDE.md) and IBM Carbon v11 themes white and g100 (@carbon/themes 11.86.0). See docs/04-design/DESIGN_TOKENS.md in HolagundiWorks/AORMS-Hub.",
+  "$extensions": {
+    "com.holagundi.aorms.winuiAccentPalettes": {
+      "Orange": {
+        "app": "AORMS-Hub",
+        "light": {
+          "accent": "#B83E16",
+          "hover": "#A03212",
+          "pressed": "#8C2A10",
+          "text": "#B83E16",
+          "wash": "#F8E8E0",
+          "on": "#FFFFFF"
+        },
+        "dark": {
+          "accent": "#E0703A",
+          "hover": "#EA8456",
+          "pressed": "#C85F2A",
+          "text": "#E0703A",
+          "wash": "#3A2218",
+          "on": "#0B1020"
+        }
+      },
+      "Mirage": {
+        "app": "spare",
+        "light": {
+          "accent": "#102C80",
+          "hover": "#0C2470",
+          "pressed": "#081C60",
+          "text": "#102C80",
+          "wash": "#E4E8F8",
+          "on": "#FFFFFF"
+        },
+        "dark": {
+          "accent": "#6F8FF0",
+          "hover": "#86A2F5",
+          "pressed": "#5B7BE0",
+          "text": "#7C9BFF",
+          "wash": "#1C2A50",
+          "on": "#0B1020"
+        }
+      },
+      "Sea": {
+        "app": "AORMS-Form",
+        "light": {
+          "accent": "#166040",
+          "hover": "#125236",
+          "pressed": "#0E422C",
+          "text": "#166040",
+          "wash": "#E4F0EA",
+          "on": "#FFFFFF"
+        },
+        "dark": {
+          "accent": "#3FBF8A",
+          "hover": "#5ACFA0",
+          "pressed": "#2FA874",
+          "text": "#3FBF8A",
+          "wash": "#14302A",
+          "on": "#0B1020"
+        }
+      },
+      "Sand": {
+        "app": "AORMS-Works",
+        "light": {
+          "accent": "#5630A0",
+          "hover": "#4A289A",
+          "pressed": "#3E2080",
+          "text": "#5630A0",
+          "wash": "#EEE8F8",
+          "on": "#FFFFFF"
+        },
+        "dark": {
+          "accent": "#A78BFA",
+          "hover": "#B9A2FB",
+          "pressed": "#9370E6",
+          "text": "#A78BFA",
+          "wash": "#2A2250",
+          "on": "#0B1020"
+        }
+      }
+    }
+  },
   "color": {
     "light": {
       "background":     { "$type": "color", "$value": "#ffffff", "$description": "Carbon white background" },
