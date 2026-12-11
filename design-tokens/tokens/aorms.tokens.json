@@ -1,6 +1,138 @@
 {
   "$description": "AORMS-UI design tokens (W3C Design Tokens format). Values come from the existing systems, not new choices: AORMS-Hub web (web/app/globals.scss, docs/esti/AORMS-WEB-BRANDING-GUIDE.md) and IBM Carbon v11 themes white and g100 (@carbon/themes 11.86.0). See docs/04-design/DESIGN_TOKENS.md in HolagundiWorks/AORMS-Hub.",
   "$extensions": {
+    "com.holagundi.aorms.productiveWinUI": {
+      "$description": "Opt-in Carbon Gray 10 / Gray 100 content profile for WinUI. AORMS desktop composition policy; legacy platform outputs are unchanged.",
+      "light": {
+        "Background": "#F4F4F4",
+        "Layer01": "#FFFFFF",
+        "Layer02": "#F4F4F4",
+        "Layer03": "#FFFFFF",
+        "TextPrimary": "#161616",
+        "TextSecondary": "#525252",
+        "Action": "#0F62FE",
+        "ActionHover": "#0050E6",
+        "ActionPressed": "#002D9C",
+        "ActionDisabled": "#C6C6C6",
+        "TextOnAction": "#FFFFFF",
+        "TextOnDisabled": "#525252",
+        "Link": "#0043CE",
+        "LinkOnLayer03": "#0043CE",
+        "Focus": "#0F62FE",
+        "BorderStrong": "#6F6F6F",
+        "Selected": "#D0E2FF",
+        "SupportError": "#DA1E28",
+        "SupportSuccess": "#198038",
+        "SupportWarning": "#F1C21B",
+        "SupportInfo": "#0043CE"
+      },
+      "dark": {
+        "Background": "#161616",
+        "Layer01": "#262626",
+        "Layer02": "#393939",
+        "Layer03": "#525252",
+        "TextPrimary": "#F4F4F4",
+        "TextSecondary": "#C6C6C6",
+        "Action": "#0F62FE",
+        "ActionHover": "#0050E6",
+        "ActionPressed": "#002D9C",
+        "ActionDisabled": "#393939",
+        "TextOnAction": "#FFFFFF",
+        "TextOnDisabled": "#C6C6C6",
+        "Link": "#78A9FF",
+        "LinkOnLayer03": "#A6C8FF",
+        "Focus": "#FFFFFF",
+        "BorderStrong": "#8D8D8D",
+        "Selected": "#002D9C",
+        "SupportError": "#FF8389",
+        "SupportSuccess": "#42BE65",
+        "SupportWarning": "#F1C21B",
+        "SupportInfo": "#4589FF"
+      },
+      "typography": {
+        "sans": "IBM Plex Sans, Segoe UI Variable, Segoe UI, Nirmala UI",
+        "mono": "IBM Plex Mono, Cascadia Mono, Consolas",
+        "sizes": {
+          "Caption": 12,
+          "Body": 14,
+          "Section": 16,
+          "Subheading": 20,
+          "Title": 24,
+          "Display": 32
+        }
+      },
+      "spacing": {
+        "IconGap": 8,
+        "LabelGap": 8,
+        "ControlGap": 12,
+        "FieldGap": 16,
+        "CardPadding": 24,
+        "SectionGap": 32,
+        "GroupGap": 48
+      },
+      "grid": [
+        {
+          "min": 0,
+          "columns": 4,
+          "margin": 16,
+          "gutter": 16
+        },
+        {
+          "min": 672,
+          "columns": 8,
+          "margin": 24,
+          "gutter": 16
+        },
+        {
+          "min": 1056,
+          "columns": 16,
+          "margin": 24,
+          "gutter": 24
+        },
+        {
+          "min": 1312,
+          "columns": 16,
+          "margin": 32,
+          "gutter": 24
+        },
+        {
+          "min": 1584,
+          "columns": 16,
+          "margin": 32,
+          "gutter": 32
+        }
+      ],
+      "motion": {
+        "duration": {
+          "Feedback": 70,
+          "Hover": 110,
+          "Selection": 150,
+          "Expand": 240,
+          "Panel": 240,
+          "Workspace": 400
+        },
+        "easing": {
+          "Standard": [
+            0.2,
+            0,
+            0.38,
+            0.9
+          ],
+          "Entrance": [
+            0,
+            0,
+            0.38,
+            0.9
+          ],
+          "Exit": [
+            0.2,
+            0,
+            1,
+            0.9
+          ]
+        }
+      }
+    },
     "com.holagundi.aorms.winuiAccentPalettes": {
       "Orange": {
         "app": "AORMS-Hub",

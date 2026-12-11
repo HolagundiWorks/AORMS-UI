@@ -12,6 +12,7 @@
   },
   "scripts": {
     "build": "node src/build.mjs",
+    "build:productive": "node src/productive.mjs",
     "test": "node --test"
   },
   "engines": { "node": ">=20" }
