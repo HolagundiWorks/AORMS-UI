@@ -25,6 +25,6 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Mazius Display and Apfel Grotezk (SIL OFL 1.1, Collletttivo): flows to every app that references Aorms.Ui, as Assets\Fonts\ beside its exe. -->
-    <Content Include="Assets\Fonts\*.otf;Assets\Fonts\*-LICENSE.txt" Link="Assets\Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Fonts\*.otf;Assets\Fonts\*.ttf;Assets\Fonts\*-LICENSE.txt" Link="Assets\Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

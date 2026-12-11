@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { argb, build, loadTokens, parseColor, pascal } from "../src/build.mjs";
 
 const t = loadTokens();
@@ -98,9 +99,9 @@ test("build writes every token to every platform", () => {
 test("the committed dist/ is what the token file generates (rebuild after changing tokens)", () => {
   const out = mkdtempSync(join(tmpdir(), "aorms-tokens-"));
   build(out);
-  const here = new URL("..", import.meta.url).pathname;
+  const here = fileURLToPath(new URL("..", import.meta.url));
   for (const rel of ["css/aorms-tokens.css", "xaml/AormsTokens.Light.xaml", "xaml/AormsTokens.Dark.xaml", "compose/AormsTokens.kt"]) {
-    assert.equal(readFileSync(join(here, "dist", rel), "utf8"), readFileSync(join(out, rel), "utf8"), `dist/${rel} is stale: run npm run build`);
+    assert.equal(readFileSync(join(here, "dist", rel), "utf8").replace(/\r\n/g, "\n"), readFileSync(join(out, rel), "utf8"), `dist/${rel} is stale: run npm run build`);
   }
 });
 
@@ -126,5 +127,22 @@ test("WinUI accent source preserves the shipped roles in both themes", () => {
       }
       assert.ok(contrast(colors.text, colors.wash) >= 4.5, `${name} ${mode} wash`);
     }
+  }
+});
+
+test("WinUI uses Carbon neutrals with accessible ink", () => {
+  const root = new URL("../../", import.meta.url);
+  const tokenPath = new URL("design-tokens/tokens/aorms.tokens.json", root);
+  const tokens = JSON.parse(readFileSync(tokenPath, "utf8"));
+  const neutrals = tokens.$extensions["com.holagundi.aorms.winuiNeutrals"];
+  assert.equal(neutrals.light.SuiteBackground, "#F4F4F4");
+  assert.equal(neutrals.dark.SuiteBackground, "#161616");
+  for (const [mode, suffix] of [["light", ""], ["dark", ".Dark"]]) {
+    const colors = neutrals[mode];
+    assert.ok(contrast(colors.SuiteInk, colors.SuiteBackground) >= 4.5);
+    assert.ok(contrast(colors.SuiteInkSoft, colors.SuiteSurface) >= 4.5);
+    const xaml = readFileSync(new URL("Aorms.Ui/Themes/SuiteColors" + suffix + ".xaml", root), "utf8");
+    for (const [key, value] of Object.entries(colors))
+      assert.ok(xaml.includes('<Color x:Key="' + key + '">' + value + '</Color>'), mode + " " + key);
   }
 });

@@ -1,6 +1,18 @@
 {
   "$description": "AORMS-UI design tokens (W3C Design Tokens format). Values come from the existing systems, not new choices: AORMS-Hub web (web/app/globals.scss, docs/esti/AORMS-WEB-BRANDING-GUIDE.md) and IBM Carbon v11 themes white and g100 (@carbon/themes 11.86.0). See docs/04-design/DESIGN_TOKENS.md in HolagundiWorks/AORMS-Hub.",
   "$extensions": {
+    "com.holagundi.aorms.winuiNeutrals": {
+      "light": {
+        "SuiteBackground": "#F4F4F4", "SuiteSidebar": "#F4F4F4", "SuiteSurface": "#FFFFFF",
+        "SuiteInk": "#161616", "SuiteInkSoft": "#525252", "SuiteEdge": "#E0E0E0",
+        "SuiteEdgeStrong": "#767676", "SuiteHover": "#E8E8E8", "SuiteDanger": "#DA1E28"
+      },
+      "dark": {
+        "SuiteBackground": "#161616", "SuiteSidebar": "#161616", "SuiteSurface": "#262626",
+        "SuiteInk": "#F4F4F4", "SuiteInkSoft": "#C6C6C6", "SuiteEdge": "#393939",
+        "SuiteEdgeStrong": "#8D8D8D", "SuiteHover": "#333333", "SuiteDanger": "#FA4D56"
+      }
+    },
     "com.holagundi.aorms.winuiAccentPalettes": {
       "Orange": {
         "app": "AORMS-Hub",
@@ -62,20 +74,20 @@
       "Sand": {
         "app": "AORMS-Works",
         "light": {
-          "accent": "#5630A0",
-          "hover": "#4A289A",
-          "pressed": "#3E2080",
-          "text": "#5630A0",
-          "wash": "#EEE8F8",
+          "accent": "#0F62FE",
+          "hover": "#0353E9",
+          "pressed": "#002D9C",
+          "text": "#0043CE",
+          "wash": "#D0E2FF",
           "on": "#FFFFFF"
         },
         "dark": {
-          "accent": "#A78BFA",
-          "hover": "#B9A2FB",
-          "pressed": "#9370E6",
-          "text": "#A78BFA",
-          "wash": "#2A2250",
-          "on": "#0B1020"
+          "accent": "#78A9FF",
+          "hover": "#A6C8FF",
+          "pressed": "#D0E2FF",
+          "text": "#78A9FF",
+          "wash": "#002D9C",
+          "on": "#161616"
         }
       }
     }
