@@ -1,0 +1,60 @@
+<!-- WinUI composition example. Consumer owns page data and save handling. -->
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:productive="using:Aorms.Ui.Productive"
+    Background="{ThemeResource ProductiveBackgroundBrush}">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/Productive/ProductiveColors.xaml"/>
+                <ResourceDictionary Source="ms-appx:///Aorms.Ui/Themes/Productive/ProductiveStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+    <ScrollViewer HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="{StaticResource ProductiveSectionGap}">
+            <productive:ProductiveFormGrid>
+                <TextBlock Text="New estimate" Style="{StaticResource ProductiveTitleStyle}"
+                           AutomationProperties.HeadingLevel="Level1"/>
+            </productive:ProductiveFormGrid>
+            <StackPanel Spacing="{StaticResource ProductiveFieldGap}">
+                <productive:ProductiveFormGrid>
+                    <TextBlock Text="Project details" Style="{StaticResource ProductiveSectionStyle}"
+                               AutomationProperties.HeadingLevel="Level2"/>
+                </productive:ProductiveFormGrid>
+                <productive:ProductiveFormGrid>
+                    <TextBox Header="Project name" FontFamily="{StaticResource ProductiveSansFont}" />
+                    <TextBox Header="Project reference" FontFamily="{StaticResource ProductiveSansFont}" />
+                    <TextBox Header="Client" FontFamily="{StaticResource ProductiveSansFont}" />
+                    <ComboBox Header="Estimate status" HorizontalAlignment="Stretch"
+                              FontFamily="{StaticResource ProductiveSansFont}" SelectedIndex="0">
+                        <ComboBoxItem Content="Draft"/>
+                        <ComboBoxItem Content="For review"/>
+                    </ComboBox>
+                </productive:ProductiveFormGrid>
+            </StackPanel>
+            <StackPanel Spacing="{StaticResource ProductiveFieldGap}">
+                <productive:ProductiveFormGrid>
+                    <TextBlock Text="Estimate settings" Style="{StaticResource ProductiveSectionStyle}"
+                               AutomationProperties.HeadingLevel="Level2"/>
+                </productive:ProductiveFormGrid>
+                <productive:ProductiveFormGrid>
+                    <ComboBox Header="Measurement units" HorizontalAlignment="Stretch"
+                              FontFamily="{StaticResource ProductiveSansFont}" SelectedIndex="0">
+                        <ComboBoxItem Content="Metric"/>
+                        <ComboBoxItem Content="Imperial"/>
+                    </ComboBox>
+                    <CheckBox Content="Include taxes" VerticalAlignment="Bottom"
+                              FontFamily="{StaticResource ProductiveSansFont}"/>
+                </productive:ProductiveFormGrid>
+            </StackPanel>
+            <productive:ProductiveFormGrid>
+                <StackPanel Orientation="Horizontal" Spacing="{StaticResource ProductiveControlGap}">
+                    <Button Content="Save estimate" Style="{StaticResource ProductivePrimaryButtonStyle}"/>
+                    <Button Content="Cancel"/>
+                </StackPanel>
+            </productive:ProductiveFormGrid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
