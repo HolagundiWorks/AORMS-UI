@@ -14,6 +14,10 @@ See the [AORMS Suite naming standards](https://github.com/HolagundiWorks/AORMS-H
 The suite colour rule (ADR-0008): ink and white are structure, **Radiant Orange `#FF4F18` is activity only**. `Aorms.Ui`'s `Themes/` still
 hold per-app accents; moving them onto the generated XAML is the next step.
 
+## Carbon × WinUI productive profile
+
+The [design system guide](DESIGN_SYSTEM.md) covers the opt-in Carbon visual layer, native WinUI controls, adaptive form layout, and the [estimate form example](examples/EstimateForm.xaml). Existing app themes are unaffected until a consumer opts in.
+
 ## What is in it
 | File | What it does |
 |---|---|
